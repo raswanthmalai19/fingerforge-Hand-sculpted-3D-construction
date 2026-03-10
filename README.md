@@ -1,4 +1,4 @@
-# FingerForge
+# FingerForge Hand sculpted 3D construction
 
 > Build 3D voxel structures in augmented reality using intuitive hand gestures.
 
@@ -105,3 +105,4 @@ This project is open source and available under the MIT License.
 ├── config.py            # Configuration constants
 └── requirements.txt     # Dependencies
 ```
+
