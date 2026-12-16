@@ -29,8 +29,8 @@ An innovative augmented reality voxel construction system powered by hand gestur
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/fingerforge.git
-cd fingerforge
+git clone https://github.com/raswanthmalai19/fingerforge-Hand-sculpted-3D-construction.git
+cd fingerforge-Hand-sculpted-3D-construction
 ```
 
 2. Install dependencies:
