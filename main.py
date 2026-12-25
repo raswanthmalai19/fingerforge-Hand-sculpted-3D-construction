@@ -37,7 +37,7 @@ class ARVoxelApp:
         self.current_mode = AppMode.BUILD  # Start in BUILD mode
         self.pause_start_time = None  # Track when PAUSE mode started
         
-        # Voxel construction state (simplified)
+        # Voxel construction state
         self.is_dragging = False
         self.last_placed_grid_position = None  # Track last grid cell
         self.last_drag_position = None  # Track last drag position
@@ -75,7 +75,7 @@ class ARVoxelApp:
         print("Controls:")
         print("  - Pinch + Drag: Place voxels (BUILD mode only)")
         print("  - Palm Push: Delete voxels")
-        print("  - Peace Sign (hold 0.3s): Toggle color palette")
+        print("  - Peace Sign (hold 0.5s): Toggle color palette")
         print("  - Point at color + Thumbs Up: Select color")
         print("  - All Fingers Pinch In/Out: Zoom (ZOOM mode only)")
         print("  - Left Palm + Right Palm: 360° Rotation")
@@ -276,7 +276,7 @@ class ARVoxelApp:
             # Get stable grid position from PINCH position (smoothed)
             current_grid_pos = self.pinch_position_to_grid(pinch_pos, frame_width, frame_height)
             
-            # CRITICAL: Cursor shows EXACTLY where voxel will be placed
+            # Show the cursor where the voxel will go
             self.cursor_position = current_grid_pos
             
             if not self.is_dragging:

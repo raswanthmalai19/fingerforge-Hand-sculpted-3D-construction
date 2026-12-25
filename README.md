@@ -1,108 +1,51 @@
-# FingerForge Hand sculpted 3D construction
+# FingerForge
 
-> Build 3D voxel structures in augmented reality using intuitive hand gestures.
+Build with 3D blocks by pinching the air in front of your webcam. The blocks are drawn over the live video, so it looks like you're stacking them in the room.
 
-An innovative augmented reality voxel construction system powered by hand gesture recognition via MediaPipe. Control a 3D voxel world with natural hand movements detected from your webcam.
+It uses MediaPipe to find your hands and plain OpenCV and NumPy to draw the blocks. There is no game engine and no 3D library.
 
-## ✨ Features
+## Run it
 
-- **🤚 Intuitive Hand Gesture Controls:**
-  - **Pinch + Drag:** Place voxels in a line
-  - **Palm Push:** Delete voxels
-  - **Peace Sign:** Open color palette and select colors
-  - **All Fingers Pinch In:** Zoom out
-  - **All Fingers Pinch Out:** Zoom in
-  - **Thumbs Up + Tilt:** Rotate view
+You need Python 3.8 or newer and a webcam.
 
-- **🎨 3D Voxel Building:** Create intricate structures in 3D space with proper perspective rendering
-- **🌈 Dynamic Color Palette:** Multiple colors to express your creativity
-- **📹 Real-time AR:** Live camera feed with seamless voxel overlay
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Python 3.8 or higher
-- Webcam/laptop camera
-- ~2GB free disk space
-
-### Installation
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/raswanthmalai19/fingerforge-Hand-sculpted-3D-construction.git
 cd fingerforge-Hand-sculpted-3D-construction
-```
-
-2. Install dependencies:
-```bash
 pip install -r requirements.txt
-```
-
-3. Run the application:
-```bash
 python main.py
 ```
 
-## 📖 Usage
+## Hand moves
 
-1. **Launch:** Start the application with `python main.py`
-2. **Show Your Hand:** Position your hand in front of the webcam
-3. **Make Gestures:** Use hand gestures to interact with voxels
-4. **Keyboard Shortcuts:**
-   - Press `Q` to quit
-   - Press `C` to clear all voxels
-   - Press `R` to reset camera view
+| Do this | And this happens |
+| --- | --- |
+| Pinch thumb and index finger, then drag | places a line of blocks |
+| Push your open palm at the camera | removes the block under the cursor |
+| Hold a peace sign for half a second | opens or closes the colour palette |
+| Point at a colour, then thumbs up | picks that colour |
+| Point and move your finger | turns the view |
+| Show both hands and move one around the other | turns the view too |
+| Press `Z`, then pinch all your fingers in or out | zooms out or in |
 
-## 📋 Requirements
+Keys: `Z` switches between building and zooming, `C` clears everything, `R` resets the view, `Q` quits.
 
-- Python 3.8+
-- Webcam
-- For complete dependencies, see [requirements.txt](requirements.txt)
+Zoom has its own mode because pinching to zoom looks a lot like pinching to build. A pinch also has to last a tenth of a second before the first block appears, so a passing finger doesn't leave blocks behind.
 
-## 📁 Project Structure
+## Limits
 
-```
-fingerforge/
-├── main.py                 # Application entry point
-├── camera.py              # Camera capture and processing
-├── hand_tracker.py        # Hand detection & gesture recognition
-├── voxel_engine.py        # 3D voxel system logic
-├── renderer.py            # OpenCV rendering engine
-├── ui_manager.py          # UI components & controls
-├── config.py              # Configuration constants
-├── requirements.txt       # Python dependencies
-└── README.md             # This file
-```
+- The grid is 20 × 20 × 20 and holds up to 1,000 blocks.
+- There's no saving yet. When you quit, the model is gone.
+- The tracking needs decent light and a clear view of your hand.
 
-## 🛠️ Tech Stack
+## The code
 
-- **Hand Detection:** MediaPipe
-- **Computer Vision:** OpenCV
-- **3D Rendering:** NumPy + OpenCV
-- **Language:** Python 3.8+
+| File | What's in it |
+| --- | --- |
+| `main.py` | the main loop and the build and zoom modes |
+| `hand_tracker.py` | hand landmarks and each gesture |
+| `voxel_engine.py` | the grid of blocks |
+| `renderer.py` | projecting and shading blocks on the video |
+| `ui_manager.py` | palette and on screen text |
+| `camera.py`, `config.py` | webcam and all the thresholds to tune |
 
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to submit issues and pull requests.
-
-## 📝 License
-
-This project is open source and available under the MIT License.
-
-## 💡 Future Enhancements
-
-- [ ] Save/load voxel structures
-- [ ] Multi-hand support
-- [ ] Advanced gesture templates
-- [ ] 3D export capabilities
-- [ ] Real-time collaboration mode
-├── main.py              # Main application entry point
-├── hand_tracker.py      # Hand tracking and gesture recognition
-├── voxel_engine.py      # Voxel management
-├── renderer.py          # 3D rendering engine
-├── ui_manager.py        # UI and color palette
-├── camera.py            # Camera management
-├── config.py            # Configuration constants
-└── requirements.txt     # Dependencies
-```
-
+MIT licence.
