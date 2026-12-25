@@ -6,7 +6,7 @@ It uses MediaPipe to find your hands and plain OpenCV and NumPy to draw the bloc
 
 ## Run it
 
-You need Python 3.8 or newer and a webcam.
+You need a webcam and Python 3.9 to 3.12. Newer versions of MediaPipe dropped the hand tracking API this uses, so `requirements.txt` keeps it below 0.10.30.
 
 ```bash
 git clone https://github.com/raswanthmalai19/fingerforge-Hand-sculpted-3D-construction.git
